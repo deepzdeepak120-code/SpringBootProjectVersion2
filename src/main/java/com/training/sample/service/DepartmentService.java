@@ -3,7 +3,7 @@ package com.training.sample.service;
 import com.training.sample.Entity.Employee;
 import com.training.sample.dto.DepartmentWithEmployeesDTO;
 import com.training.sample.dto.EmployeeDTO;
-import com.training.sample.exception.ResourceNotFoundException;
+import com.training.sample.exception.DuplicateResourceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,16 +27,36 @@ public class DepartmentService {
     @Autowired
     private DepartmentRepository departmentRepository;
 
-   public void createDepartment(DepartmentDTO departmentDTO) {     
+    /**
+     * Creates a new department and returns it with the database-generated id.
+     * The id from the request (if any) is ignored: the DB owns id generation.
+     */
+    public DepartmentDTO createDepartment(DepartmentDTO departmentDTO) {
 
-    Department department = new Department();
+        String name = departmentDTO.getDepartmentName().trim();
+        String location = departmentDTO.getDepartmentLocation().trim();
 
-     department.setId(departmentDTO.getId());
-     department.setName(departmentDTO.getDepartmentName());
-     department.setLocation(departmentDTO.getDepartmentLocation());  
-     departmentRepository.save(department); 
-       
-}
+        if (departmentRepository.existsByNameIgnoreCase(name)) {
+            throw new DuplicateResourceException("Department already exists with name: " + name);
+        }
+
+        Department department = new Department();
+        department.setName(name);
+        department.setLocation(location);
+
+        Department saved = departmentRepository.save(department);
+        logger.info("Created department id={} name={}", saved.getId(), saved.getName());
+
+        return toDto(saved);
+    }
+
+    private DepartmentDTO toDto(Department department) {
+        DepartmentDTO dto = new DepartmentDTO();
+        dto.setId(department.getId());
+        dto.setDepartmentName(department.getName());
+        dto.setDepartmentLocation(department.getLocation());
+        return dto;
+    }
 
 
 
@@ -45,7 +65,7 @@ public class DepartmentService {
 
         // 1. Fetch the Department first
         Department dept = departmentRepository.findById(departmentId)
-                .orElseThrow(() -> new ResourceNotFoundException("Department not found"));
+                .orElseThrow(() -> new RuntimeException("Department not found"));
 
         logger.info("The DeparmentId is : {}",dept);
         logger.info("The DeparmentId is : {}",dept.getLocation());
