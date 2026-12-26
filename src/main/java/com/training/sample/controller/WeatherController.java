@@ -3,6 +3,11 @@ package com.training.sample.controller;
 import com.training.sample.dto.WeatherInfo;
 import com.training.sample.service.WeatherService;
 
+import com.training.sample.config.OpenApiConfig;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -24,8 +29,13 @@ public class WeatherController {
     }
 
 
+    @Operation(tags = OpenApiConfig.TAG_WEATHER, summary = "Current weather for a city",
+            description = "Geocodes the city with Open-Meteo, then fetches its current forecast.")
+    @ApiResponse(responseCode = "200", description = "Weather for the city")
+    @ApiResponse(responseCode = "400", description = "Validation failed (see `errors` map)", content = @Content)
     @GetMapping("/weather")
     public WeatherInfo getWeather(
+            @Parameter(description = "City name", example = "Bangalore")
             @RequestParam
             @NotBlank(message = "City is required")
             @Size(min = 2, max = 85, message = "City must be between 2 and 85 characters")

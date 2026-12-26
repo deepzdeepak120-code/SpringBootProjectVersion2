@@ -15,7 +15,7 @@ import com.training.sample.dto.DepartmentDTO;
 
 import java.util.List;
 
-@Service 
+@Service
 public class DepartmentService {
 
 
@@ -52,7 +52,7 @@ public class DepartmentService {
 
     private DepartmentDTO toDto(Department department) {
         DepartmentDTO dto = new DepartmentDTO();
-        dto.setId(department.getId());
+//        dto.setId(department.getId());
         dto.setDepartmentName(department.getName());
         dto.setDepartmentLocation(department.getLocation());
         return dto;

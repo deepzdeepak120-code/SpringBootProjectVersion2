@@ -13,17 +13,6 @@ public class Product {
     private Long id; 
 
 
-    public void setid(Long id)
-    {
-        this.id=id; 
-       
-    } 
-
-    public long getid(Long id){  
-
-        return id;
-    }  
- 
     public  Product () {
     }
     

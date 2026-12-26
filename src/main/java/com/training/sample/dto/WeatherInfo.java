@@ -1,5 +1,11 @@
 package com.training.sample.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+// Read-only response object: final fields, all-args constructor, getters only.
+@Getter
+@AllArgsConstructor
 public class WeatherInfo {
 
     private final String city;
@@ -7,24 +13,4 @@ public class WeatherInfo {
     private final Double temperature;
     private final Integer humidity;
     private final Double windSpeed;
-
-    public WeatherInfo(String city, String country, Double temperature,
-                       Integer humidity, Double windSpeed) {
-        this.city = city;
-        this.country = country;
-        this.temperature = temperature;
-        this.humidity = humidity;
-        this.windSpeed = windSpeed;
-    }
-
-    public String getCity() {
-         return city; }
-    public String getCountry() { 
-        return country; }
-    public Double getTemperature() {
-         return temperature; }
-    public Integer getHumidity() {
-         return humidity; }
-    public Double getWindSpeed() {
-         return windSpeed; }
 }
